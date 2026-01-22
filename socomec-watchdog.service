@@ -1,0 +1,6 @@
+[Unit]
+Description=Watchdog socomec MQTT heartbeat
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/socomec_watchdog.sh

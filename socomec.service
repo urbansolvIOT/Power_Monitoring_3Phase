@@ -1,0 +1,21 @@
+[Unit]
+Description=Socomec Logger (Modbus -> InfluxDB)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=lutega
+WorkingDirectory=/home/lutega
+
+ExecStart=/home/lutega/venv-modbus/bin/python /home/lutega/power3phase_influxdb.py
+
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

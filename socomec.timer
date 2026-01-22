@@ -1,0 +1,11 @@
+[Unit]
+Description=Restart Socomec every 1 hour
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1h
+Persistent=true
+Unit=socomec.service
+
+[Install]
+WantedBy=timers.target
